@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# One Click Portfolio ⚡
 
-## Getting Started
+A GitHub-based portfolio in a single click. Enter your username and get a ready-made page:
 
-First, run the development server:
+- 🗂 **Portfolio** — a page featuring all public projects (forks and archives hidden; sorted by "relevance": stars, forks, recency, and presence of a demo);
+- ✍️ **Project descriptions** — if a repository lacks a description, one is auto-generated based on the name, language, topics, and creation date;
+- 📄 **README** — a ready-to-use profile `README.md` (for the `username/username` repository): download, copy, or view;
+- 🃏 **Cards** — repository cards displaying project type, topics, language, and statistics;
+- 🌐 **Demos** — automatic detection of live demos (repository homepage, `*.github.io`, or the `github-pages` topic);
+- 👤 **Author page** — avatar, bio, location, contact details, aggregate statistics, and a technology breakdown.
+
+## Launch
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000, enter your GitHub username — and you're all set.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Token (optional)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Without a token, the public GitHub API allows 60 requests per hour per IP address. To increase the limit to 5,000 per hour, create a [personal access token](https://github.com/settings/tokens) (with no specific permissions—read-only access to public data is sufficient) and add it to `.env.local`:
 
-## Learn More
+```
+GITHUB_TOKEN=ghp_xxxxxxxxxxxx
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Next.js (App Router, Server Components) + TypeScript
+- Tailwind CSS v4
+- GitHub REST API (30-minute response caching via `revalidate`)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Structure
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+  lib/github.ts                 # GitHub API client, auto descriptions, README generator, demo links
+  app/page.tsx                  # landing page with GitHub username form
+  app/u/[username]/page.tsx     # portfolio page
+  app/api/readme/[username]/    # README.md generation, preview, download
+  components/                   # ProjectCard, LanguageBar, ReadmeActions
+```
